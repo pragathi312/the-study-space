@@ -1,0 +1,748 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Study Space | Academic Planner</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h2>the study space.</h2>
+                <p>YOUR PERSONAL ACADEMIC SPACE</p>
+            </div>
+
+            <nav>
+                <p class="nav-heading">WORKSPACE</p>
+
+                <a href="#dashboard" class="active" data-page="dashboard">⌂ &nbsp; Overview</a>
+                <a href="#calendarPage" data-page="calendarPage">▦ &nbsp; Calendar</a>
+                <a href="#assignmentsPage" data-page="assignmentsPage">✓ &nbsp; Assignments</a>
+                <a href="#attendancePage" data-page="attendancePage">◷ &nbsp; Attendance</a>
+                <a href="#academicsPage" data-page="academicsPage">▤ &nbsp; Academics</a>
+
+                <p class="nav-heading">YOUR ROUTINE</p>
+
+                <a href="#profilePage" data-page="profilePage">♙ &nbsp; My Profile</a>
+                <a href="#focusRoomPage" data-page="focusRoomPage">◉ &nbsp; Focus room</a>
+                <a href="#studyGoalsPage" data-page="studyGoalsPage">
+                    ✧ &nbsp; Study goals
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Small steps. Steady progress.</p>
+            </div>
+
+        </aside>
+
+
+        <!-- OVERVIEW PAGE -->
+        <main class="dashboard" id="dashboard">
+
+            <header class="welcome">
+                <p class="eyebrow">YOUR SPACE TO PLAN AND GROW</p>
+                <h1 id="dashboardGreeting">Make today count.</h1>
+                <p class="subtitle">
+                    A little structure, a little focus, and room to grow.
+                </p>
+            </header>
+
+
+            <!-- MOTIVATIONAL QUOTE -->
+            <section class="quote-card">
+                <p class="eyebrow">A THOUGHT TO CARRY WITH YOU</p>
+
+                <h2>
+                    "You are allowed to be a work in progress
+                    and still be proud of yourself."
+                </h2>
+
+                <p class="quote-footer">A reminder for today.</p>
+            </section>
+
+
+            <!-- OVERVIEW STATISTICS -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <p>Study time</p>
+                    <h2 id="studyTimeCompleted">0 hrs</h2>
+                    <span>Completed this week</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>On your plate</p>
+                    <h2 id="pendingStat">--</h2>
+                    <span>Pending assignments</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Time well spent</p>
+                    <h2 id="studyHoursStat">-- hrs</h2>
+                    <span>Your weekly study goal</span>
+                </div>
+
+            </section>
+
+
+            <!-- DAILY FOCUS -->
+            <section class="focus-card">
+                <p class="eyebrow">A MOMENT FOR YOURSELF</p>
+                <h2>What's your focus for today?</h2>
+
+                <p>
+                    Set an intention, take a deep breath,
+                    and begin wherever you are.
+                </p>
+            </section>
+
+
+            <!-- STUDY SESSION TIMER -->
+            <section class="study-timer-section">
+
+                <p class="eyebrow">MAKE EVERY MINUTE COUNT</p>
+                <h2>Your study session</h2>
+
+                <div class="study-timer-card">
+
+                    <p id="timerStatus">Ready when you are!</p>
+
+                    <h1 id="studyTimer">00:00:00</h1>
+
+                    <div class="timer-buttons">
+                        <button id="startTimer" type="button">
+                            Start studying
+                        </button>
+
+                        <button id="pauseTimer" type="button">
+                            Pause
+                        </button>
+
+                        <button id="stopTimer" type="button">
+                            Finish session
+                        </button>
+                    </div>
+
+                    <p id="sessionMessage">
+                        Small steps lead to big progress.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+                <p>Made for progress, not perfection.</p>
+            </footer>
+
+        </main>
+
+
+        <!-- ASSIGNMENTS PAGE -->
+        <main class="page-view" id="assignmentsPage">
+
+            <section class="upcoming" id="upcoming">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">STAY ONE STEP AHEAD</p>
+                        <h2>What's coming up?</h2>
+                    </div>
+
+                    <div class="assignment-actions">
+                        <button id="addAssignmentBtn" class="save-button">
+                            + Add Assignment
+                        </button>
+
+                        <a href="#calendarPage" data-page="calendarPage">
+                            View calendar →
+                        </a>
+                    </div>
+                </div>
+
+
+                <!-- ASSIGNMENT SUMMARY -->
+                <div class="assignment-stats">
+
+                    <div class="assignment-stat-card" data-filter="all">
+                        <p>Total Assignments</p>
+                        <h2 id="totalAssignments">0</h2>
+                    </div>
+
+                    <div class="assignment-stat-card" data-filter="pending">
+                        <p>Pending</p>
+                        <h2 id="pendingAssignments">0</h2>
+                    </div>
+
+                    <div class="assignment-stat-card" data-filter="completed">
+                        <p>Completed</p>
+                        <h2 id="completedAssignments">0</h2>
+                    </div>
+
+                </div>
+
+                <p class="empty-message">
+                    Your upcoming assignments and deadlines
+                    will find a home here.
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <!-- CALENDAR PAGE -->
+        <main class="page-view" id="calendarPage">
+
+            <section class="calendar-section" id="calendar">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">PLAN AHEAD</p>
+                        <h2>Your calendar</h2>
+                    </div>
+                </div>
+
+                <div class="calendar-card">
+
+                    <div class="calendar-header">
+                        <button id="prevMonth">←</button>
+                        <h2 id="monthYear">December 2026</h2>
+                        <button id="nextMonth">→</button>
+                    </div>
+
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- JavaScript generates calendar dates here -->
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOCUS ROOM PAGE -->
+        <main class="page-view" id="focusRoomPage">
+
+            <section class="focus-room">
+
+                <div class="focus-room-heading">
+                    <p class="eyebrow">YOUR LITTLE ESCAPE</p>
+                    <h1>A moment of focus.</h1>
+                    <p>Slow down, settle in, and get things done.</p>
+                </div>
+
+                <!-- WELCOME CARD -->
+                <div class="focus-welcome-card">
+
+                    <p class="eyebrow">WELCOME TO YOUR SPACE</p>
+
+                    <h2>how would you like to spend your time?</h2>
+
+                    <p class="focus-welcome-subtitle">
+                        choose the kind of session you need today.
+                    </p>
+
+                    <div class="session-choices">
+
+                        <button class="session-choice" data-session="relaxing">
+                            <span>relaxing</span>
+                            <small>slow down & unwind</small>
+                        </button>
+
+                        <button class="session-choice" data-session="productive">
+                            <span>productive</span>
+                            <small>focus & get things done</small>
+                        </button>
+
+                    </div>
+
+                    <button id="beginSessionBtn" class="begin-session-btn">
+                        yes, let's begin
+                    </button>
+
+                    <p class="focus-welcome-footer">
+                        take things at your own pace.
+                    </p>
+
+                </div>
+
+                <!-- FOCUS SESSION AREA -->
+                <div class="focus-session-area" id="focusSessionArea" style="display: none;">
+
+                    <div class="focus-timer-card">
+
+                        <p class="eyebrow" id="sessionModeLabel">YOUR SESSION</p>
+
+                        <h2 id="sessionTitle">let's settle in.</h2>
+
+                        <p id="sessionDescription">make yourself comfortable.</p>
+
+                        <h1 id="pomodoroTimer">25:00</h1>
+                        <p id="completedSessions">sessions completed: 0</p>
+
+                        <div class="pomodoro-buttons">
+                            <button id="startFocusTimer">start</button>
+                            <button id="pauseFocusTimer">pause</button>
+                            <button id="resetFocusTimer">reset</button>
+                        </div>
+
+                        <button id="backToSessionChoice" class="back-session-btn">
+                            ← choose another session
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- STUDY GOALS PAGE -->
+        <main class="page-view" id="studyGoalsPage">
+
+            <section class="study-goals-section">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR PROGRESS</p>
+                        <h1>Study Goals</h1>
+                        <p>Small steps, big achievements.</p>
+                    </div>
+                </div>
+
+                <!-- TWO STUDY GOAL CARDS -->
+                <div class="study-goals-cards">
+
+                    <!-- WEEKLY TARGET CARD -->
+                    <div class="study-goals-content">
+                        <h2>Your weekly study target</h2>
+                        <p>How many hours do you want to study this week?</p>
+
+                        <input type="number" id="weeklyTargetInput"
+                            placeholder="e.g. 15" min="1">
+
+                        <button id="saveWeeklyTarget">Save target</button>
+
+                        <p id="weeklyTargetDisplay">
+                            No weekly target set yet.
+                        </p>
+                    </div>
+
+                    <!-- SUBJECT-WISE GOALS CARD -->
+                    <div class="subject-goals-section">
+                        <h2>My subject goals</h2>
+                        <p>Break your learning into smaller milestones.</p>
+
+                        <div class="subject-goal-form">
+                            <input type="text" id="goalSubject"
+                                placeholder="Subject name (e.g. DSA)">
+
+                            <input type="text" id="goalDescription"
+                                placeholder="What do you want to complete?">
+
+                            <button id="addSubjectGoal">Add goal</button>
+                        </div>
+
+                        <div id="subjectGoalsList"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- MY PROFILE PAGE -->
+        <main class="page-view" id="profilePage">
+
+            <section class="profile-section" id="profile">
+
+                <div class="welcome">
+                    <p class="eyebrow">YOUR PERSONAL SPACE</p>
+                    <h1>Let's make this yours.</h1>
+                    <p class="subtitle">
+                        Your academic journey, all in one place.
+                    </p>
+                </div>
+
+                <div class="profile-card">
+
+                    <h2>Your academic profile</h2>
+
+                    <p class="profile-description">
+                        Tell us a little about yourself.
+                    </p>
+
+                    <form id="profileForm">
+
+                        <label for="profileName">Display name</label>
+                        <input
+                            type="text"
+                            id="profileName"
+                            placeholder="What should we call you?"
+                            required
+                        >
+
+                        <label for="collegeName">College / University</label>
+                        <input
+                            type="text"
+                            id="collegeName"
+                            placeholder="Your institution"
+                        >
+
+                        <label for="courseName">Course</label>
+                        <input
+                            type="text"
+                            id="courseName"
+                            placeholder="e.g. BE Computer Science"
+                        >
+
+                        <label for="semester">Current semester</label>
+                        <select id="semester">
+                            <option value="">Select semester</option>
+                            <option>Semester 1</option>
+                            <option>Semester 2</option>
+                            <option>Semester 3</option>
+                            <option>Semester 4</option>
+                            <option>Semester 5</option>
+                            <option>Semester 6</option>
+                            <option>Semester 7</option>
+                            <option>Semester 8</option>
+                        </select>
+
+                        <label for="academicYear">Academic year</label>
+                        <input
+                            type="text"
+                            id="academicYear"
+                            placeholder="e.g. 2026-27"
+                        >
+
+                        <div class="profile-divider"></div>
+
+                        <h2>Your personal targets</h2>
+
+                        <label for="attendanceGoal">
+                            Attendance target (%)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="attendanceGoal"
+                            min="1"
+                            max="100"
+                            value="85"
+                            required
+                        >
+
+                        <label for="studyGoal">
+                            Weekly study goal (hours)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="studyGoal"
+                            min="1"
+                            max="168"
+                            value="15"
+                            required
+                        >
+
+                        <button type="submit" class="save-button">
+                            Save my profile
+                        </button>
+
+                    </form>
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- ATTENDANCE PAGE -->
+        <main class="page-view" id="attendancePage">
+
+            <section id="attendance" class="attendance-section">
+
+                <div class="welcome">
+                    <p class="eyebrow">KEEP AN EYE ON YOUR CLASSES</p>
+                    <h1>Attendance Tracker</h1>
+                    <p class="subtitle">
+                        Know where you stand before planning a day off.
+                    </p>
+                </div>
+
+                <div class="attendance-card">
+
+                    <h3>Track your attendance</h3>
+
+                    <label for="classesConducted">
+                        Classes Conducted
+                    </label>
+
+                    <input
+                        type="number"
+                        id="classesConducted"
+                        min="0"
+                        placeholder="Enter total classes"
+                    >
+
+                    <label for="classesAttended">
+                        Classes Attended
+                    </label>
+
+                    <input
+                        type="number"
+                        id="classesAttended"
+                        min="0"
+                        placeholder="Enter attended classes"
+                    >
+
+                    <label for="attendanceTarget">
+                        Attendance Target (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="attendanceTarget"
+                        min="1"
+                        max="100"
+                        value="85"
+                    >
+
+                    <button id="calculateAttendance" type="button">
+                        Calculate Attendance
+                    </button>
+
+                    <div id="attendanceResult"></div>
+
+                    <!-- ATTENDANCE PROGRESS BAR -->
+                    <div class="attendance-progress">
+
+                        <div class="progress-track">
+                            <div
+                                id="attendanceProgressBar"
+                                class="progress-fill"
+                            ></div>
+                        </div>
+
+                        <p id="attendanceProgressText">
+                            Your progress will appear here.
+                        </p>
+
+                    </div>
+
+
+                    <!-- BUNK-o THE ATTENDANCE GHOST -->
+                    <div class="BUNK-o-card">
+
+                        <div class="BUNK-o-character" id="bunkoCharacter">
+                            👻
+                        </div>
+
+                        <h3 id="bunkoMood">Bunko is watching...</h3>
+
+                        <p id="bunkoMessage">
+                            Enter your attendance details.
+                            Let's see if we can afford a bunk!
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- ACADEMIC STRUCTURE PAGE -->
+        <main class="page-view" id="academicsPage">
+
+            <section class="academics-section">
+
+                <p class="eyebrow">YOUR ACADEMIC JOURNEY</p>
+
+                <h1>Academic Structure</h1>
+
+                <p class="subtitle">
+                    Keep track of your subjects, study topics
+                    and academic progress.
+                </p>
+
+                <div class="academic-overview">
+
+                    <div class="academic-stat">
+                        <p>Total Subjects</p>
+                        <h2 id="totalSubjects">0</h2>
+                    </div>
+
+                    <div class="academic-stat">
+                        <p>Topics Completed</p>
+                        <h2 id="completedTopics">0</h2>
+                    </div>
+
+                    <div class="academic-stat">
+                        <p>Overall Progress</p>
+                        <h2 id="overallProgress">0%</h2>
+                    </div>
+
+                </div>
+
+                <section class="subjects-section">
+
+                    <div class="section-heading">
+                        <h2>My Subjects</h2>
+                        <button id="addSubjectBtn" type="button">
+                            + Add Subject
+                        </button>
+                    </div>
+
+                    <div id="subjectFormContainer" style="display:none;">
+
+                        <form id="subjectForm">
+
+                            <label>Subject Name</label>
+
+                            <input
+                                type="text"
+                                id="subjectName"
+                                placeholder="e.g. Operating Systems"
+                                required
+                            >
+
+                            <button type="submit">Add Subject</button>
+
+                            <button type="button" id="cancelSubject">
+                                Cancel
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <div id="subjectsContainer">
+                        <p class="empty-message">
+                            Your subjects will appear here.
+                        </p>
+                    </div>
+
+
+                    <!-- SUBJECT TOPIC DETAILS -->
+                    <div id="subjectDetails" style="display: none;">
+
+                        <button id="backToSubjects" type="button">
+                            ← Back to Subjects
+                        </button>
+
+                        <h2 id="selectedSubjectName"></h2>
+
+                        <p id="subjectProgress">0% completed</p>
+
+                        <div id="topicProgressBar">
+                            <div id="topicProgressFill"></div>
+                        </div>
+
+                        <button id="generateTopicsBtn" type="button">
+                            ✨ Generate Topics with AI
+                        </button>
+
+                        <div id="addTopicForm">
+
+                            <input
+                                type="text"
+                                id="topicName"
+                                placeholder="Enter a topic..."
+                            >
+
+                            <button id="addTopicBtn" type="button">
+                                + Add Topic
+                            </button>
+
+                        </div>
+
+                        <div id="topicsContainer"></div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+
+        <!-- ASSIGNMENT POPUP -->
+        <div class="modal" id="assignmentModal">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <div>
+                        <p class="eyebrow">STAY ONE STEP AHEAD</p>
+                        <h2>Add an assignment</h2>
+                    </div>
+
+                    <button id="closeModal">&times;</button>
+                </div>
+
+                <form id="assignmentForm">
+
+                    <label for="taskName">Assignment name</label>
+                    <input
+                        type="text"
+                        id="taskName"
+                        placeholder="e.g. Java Mini Project"
+                        required
+                    >
+
+                    <label for="taskSubject">Subject</label>
+                    <input
+                        type="text"
+                        id="taskSubject"
+                        placeholder="e.g. Java Programming"
+                        required
+                    >
+
+                    <label for="taskDate">Submission date</label>
+                    <input type="date" id="taskDate" required>
+
+                    <label for="taskDescription">Description</label>
+                    <textarea
+                        id="taskDescription"
+                        placeholder="Add some details..."
+                        rows="3"
+                    ></textarea>
+
+                    <button type="submit" class="save-button">
+                        Save assignment
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
