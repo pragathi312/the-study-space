@@ -1360,7 +1360,7 @@ document.getElementById("generateTopicsBtn").addEventListener("click", async fun
     button.disabled = true;
 
     try {
-        const response = await fetch("http://localhost:3000/generate-topics", {
+        const response = await fetch("/generate-topics", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
